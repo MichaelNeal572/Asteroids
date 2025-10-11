@@ -6,46 +6,53 @@ from asteroidfield import AsteroidField
 
 
 def main():
-  pygame.init()
-  screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-  clock = pygame.time.Clock()
-  
-  updatable = pygame.sprite.Group()
-  drawable = pygame.sprite.Group()
-  asteroids = pygame.sprite.Group()
+    pygame.init()
+    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    clock = pygame.time.Clock()
 
-  Asteroid.containers = (updatable, drawable, asteroids)
-  AsteroidField.containers = updatable
-  asteroid_field = AsteroidField()
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
 
-  asteroid_field.spawn(30, pygame.Vector2(100,100), pygame.Vector2(50,0))
-  asteroid_field.spawn(30, pygame.Vector2(100,100), pygame.Vector2(50,0))
-  asteroid_field.spawn(30, pygame.Vector2(100,100), pygame.Vector2(50,0))
-  asteroid_field.spawn(30, pygame.Vector2(100,100), pygame.Vector2(50,0))
-  asteroid_field.spawn(30, pygame.Vector2(100,100), pygame.Vector2(50,0))
-  asteroid_field.spawn(30, pygame.Vector2(100,100), pygame.Vector2(50,0))
+    Asteroid.containers = (updatable, drawable, asteroids)
+    AsteroidField.containers = updatable
+    asteroid_field = AsteroidField()
 
-  Player.containers = (updatable, drawable)
+    asteroid_field.spawn(30, pygame.Vector2(100, 100), pygame.Vector2(50, 0))
+    asteroid_field.spawn(30, pygame.Vector2(100, 100), pygame.Vector2(50, 0))
+    asteroid_field.spawn(30, pygame.Vector2(100, 100), pygame.Vector2(50, 0))
+    asteroid_field.spawn(30, pygame.Vector2(100, 100), pygame.Vector2(50, 0))
+    asteroid_field.spawn(30, pygame.Vector2(100, 100), pygame.Vector2(50, 0))
+    asteroid_field.spawn(30, pygame.Vector2(100, 100), pygame.Vector2(50, 0))
 
-  player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    Player.containers = (updatable, drawable)
 
-  dt = 0
-  cont = True
-  while (cont):
-    for event in pygame.event.get():
-      if event.type == pygame.QUIT:
-        cont = False
-        return 
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
-    updatable.update(dt)
-    screen.fill("darkgreen")
+    dt = 0
+    cont = True
+    while (cont):
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                cont = False
+                return
 
-    for obj in drawable:
-      obj.draw(screen) 
-    
-    pygame.display.flip()     
+        updatable.update(dt)
 
-    dt = clock.tick(60) / 1000
+        screen.fill("darkgreen")
+
+        for obj in drawable:
+            obj.draw(screen)
+
+        pygame.display.flip()
+
+        dt = clock.tick(60) / 1000
+
+        for asteroid in asteroids:
+            if asteroid.collide(player):
+                print("Game Over!")
+                cont = False
+
 
 if __name__ == "__main__":
     main()
