@@ -56,6 +56,11 @@ def main():
                 print("Game Over!")
                 cont = False
 
+        for shot in shots:
+            for asteroid in asteroids:
+                if shot.collide(asteroid):
+                    shot.kill()
+                    asteroid.kill()
 
 if __name__ == "__main__":
     main()

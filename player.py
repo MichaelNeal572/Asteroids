@@ -70,7 +70,6 @@ class Player(CircleShape):
     def update(self, dt):
         keys = pygame.key.get_pressed()
         self.shot_charge += dt
-        print(self.shot_charge)
 
         if keys[pygame.K_LEFT]:
             self.rotate(-dt)
