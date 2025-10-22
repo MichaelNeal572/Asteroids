@@ -5,6 +5,8 @@ from shot import Shot
 
 
 class Player(CircleShape):
+    shot_charge = 0
+
     def __init__(self, x, y):
         super().__init__(x, y, PLAYER_RADIUS)
         self.rotation = 0
@@ -67,6 +69,8 @@ class Player(CircleShape):
 
     def update(self, dt):
         keys = pygame.key.get_pressed()
+        self.shot_charge += dt
+        print(self.shot_charge)
 
         if keys[pygame.K_LEFT]:
             self.rotate(-dt)
@@ -79,14 +83,11 @@ class Player(CircleShape):
 
         keys = pygame.key.get_pressed()
 
-        PLAYER_SHOT_SPEED = 500
-        PLAYER_SHOT_RADIUS = 5
-
-
         if keys[pygame.K_SPACE]:
-            if not self.trigger:
+            if not self.trigger and self.shot_charge > PLAYER_SHOT_CD:
                 self.trigger = True
                 Shot.spawn(self.position, self.rotation)
+                self.shot_charge = 0
         if not keys[pygame.K_SPACE]:
             self.trigger = False
 
