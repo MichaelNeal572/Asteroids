@@ -61,6 +61,7 @@ def main():
                 if shot.collide(asteroid):
                     shot.kill()
                     asteroid.kill()
+                    asteroid.split()
 
 if __name__ == "__main__":
     main()
