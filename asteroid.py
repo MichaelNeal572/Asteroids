@@ -21,7 +21,6 @@ class Asteroid(CircleShape):
         if self.radius <= ASTEROID_MIN_RADIUS:
             return
         angle = rand.uniform(30, 50)
-        print(angle)
         new_radius = self.radius - ASTEROID_MIN_RADIUS
         a1 = Asteroid(self.position.x, self.position.y, new_radius)
         a1.alter_velocity(angle, self.velocity * 1.2)
